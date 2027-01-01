@@ -1,0 +1,625 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Shop unique pre-loved footwear at Sole Archive. Every pair has its own story.">
+  <title>Sole Archive — Pre-loved footwear</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="site-header">
+  <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Menu">☰</button>
+
+  <a class="logo" href="index.html">SOLE ARCHIVE<span>.</span></a>
+
+  <nav class="header-actions">
+    <a class="admin-link" href="admin.html">Admin</a>
+
+    <button class="icon-btn" id="bagBtn" aria-label="Shopping bag">
+      Bag <b id="bagCount">0</b>
+    </button>
+
+    <button class="icon-btn desktop-menu" id="menuBtnDesktop" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+
+<!-- ================= BRAND TICKER ================= -->
+
+<div class="brand-marquee" aria-label="Available brands">
+  <div class="marquee-track" id="brandTrack">
+
+    <!-- Default fallback brands.
+         Admin customization will be connected through store.js. -->
+
+    <div class="brand-marquee-group">
+      <span class="brand-logo-text">ADIDAS</span>
+      <span class="brand-logo-text">NIKE</span>
+      <span class="brand-logo-text">PUMA</span>
+      <span class="brand-logo-text">HOKA</span>
+      <span class="brand-logo-text">NEW BALANCE</span>
+      <span class="brand-logo-text">REEBOK</span>
+      <span class="brand-logo-text">SKECHERS</span>
+      <span class="brand-logo-text">ASICS</span>
+    </div>
+
+    <div class="brand-marquee-group" aria-hidden="true">
+      <span class="brand-logo-text">ADIDAS</span>
+      <span class="brand-logo-text">NIKE</span>
+      <span class="brand-logo-text">PUMA</span>
+      <span class="brand-logo-text">HOKA</span>
+      <span class="brand-logo-text">NEW BALANCE</span>
+      <span class="brand-logo-text">REEBOK</span>
+      <span class="brand-logo-text">SKECHERS</span>
+      <span class="brand-logo-text">ASICS</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ================= ANNOUNCEMENT TICKER ================= -->
+
+<div class="announcement-marquee hidden"
+     id="announcementBar"
+     aria-label="Store announcement"
+     dir="auto">
+
+  <div class="announcement-track" id="announcementTrack">
+    <span id="announcementText"></span>
+    <span id="announcementTextClone" aria-hidden="true"></span>
+  </div>
+
+</div>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="page-shell">
+
+  <section id="storeView">
+
+    <!-- SEARCH -->
+
+    <label class="search-wrap">
+      <span>⌕</span>
+      <input
+        id="search"
+        type="search"
+        placeholder="Search shoes, brands, styles..."
+        autocomplete="off">
+    </label>
+
+
+    <!-- CUSTOMER REVIEWS -->
+
+    <div class="review-marquee" aria-label="Customer reviews">
+      <div class="review-track" id="reviewTrack">
+
+        <span>★★★★★ “Exactly as pictured!” — Ayesha, Karachi</span>
+        <span>★★★★★ “Great value and quick delivery.” — Hamza, Lahore</span>
+        <span>★★★★★ “Lovely pair, carefully packed.” — Sana, Islamabad</span>
+
+        <span aria-hidden="true">★★★★★ “Exactly as pictured!” — Ayesha, Karachi</span>
+        <span aria-hidden="true">★★★★★ “Great value and quick delivery.” — Hamza, Lahore</span>
+        <span aria-hidden="true">★★★★★ “Lovely pair, carefully packed.” — Sana, Islamabad</span>
+
+      </div>
+    </div>
+
+
+    <!-- FILTER TOOLBAR -->
+
+    <div class="catalog-toolbar">
+
+      <button class="filter-open" id="filterBtn">
+        ☷ <span>Filter</span>
+      </button>
+
+      <div class="size-strip"
+           id="sizes"
+           aria-label="Filter by shoe size">
+      </div>
+
+    </div>
+
+    <div class="active-filters" id="active"></div>
+
+
+    <!-- CATALOG HEADING -->
+
+    <div class="catalog-heading">
+
+      <div>
+        <p class="eyebrow">THE CURRENT EDIT</p>
+        <h1>Find your pair.</h1>
+      </div>
+
+      <select id="sort" aria-label="Sort products">
+        <option value="new">Newest first</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+
+    </div>
+
+
+    <p class="result-count" id="count">Loading pairs...</p>
+
+
+    <!-- PRODUCT GRID -->
+
+    <section
+      id="products"
+      class="product-grid"
+      aria-live="polite">
+    </section>
+
+
+    <!-- LOAD MORE -->
+
+    <div class="load-more-wrap" id="loadMoreWrap">
+
+      <button
+        type="button"
+        class="dark-btn load-more-btn"
+        id="loadMoreBtn">
+
+        Load More
+
+      </button>
+
+      <p class="load-more-info" id="loadMoreInfo"></p>
+
+    </div>
+
+
+    <!-- TRUST / BRAND STORY -->
+
+    <section class="story-section">
+
+      <p class="eyebrow">A SECOND LIFE FOR GREAT SHOES</p>
+
+      <h2>
+        Good shoes.<br>
+        <i>New stories.</i>
+      </h2>
+
+      <p>
+        Handpicked pre-loved footwear. Every pair is unique,
+        carefully checked and ready for its next chapter.
+      </p>
+
+      <a href="#products" class="text-link">
+        Explore the collection ↗
+      </a>
+
+    </section>
+
+
+    <!-- ================= INSTAGRAM ================= -->
+
+    <section class="instagram-section">
+
+      <div class="instagram-intro">
+
+        <p class="eyebrow">FOLLOW OUR FINDS</p>
+
+        <h2>More on Instagram.</h2>
+
+        <p>
+          See new arrivals, styling ideas and latest updates.
+        </p>
+
+        <a
+          class="dark-link"
+          href="https://www.instagram.com/andaazcollection01/"
+          target="_blank"
+          rel="noopener">
+
+          Visit Instagram ↗
+
+        </a>
+
+      </div>
+
+
+      <div class="instagram-embed">
+
+        <div class="instagram-frame">
+
+          <iframe
+            title="Instagram profile preview"
+            src="https://www.instagram.com/andaazcollection01/embed"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <p>
+          If the preview is unavailable,
+          <a
+            href="https://www.instagram.com/andaazcollection01/"
+            target="_blank"
+            rel="noopener">
+
+            open our Instagram profile
+
+          </a>.
+        </p>
+
+      </div>
+
+    </section>
+
+  </section>
+
+
+  <!-- ================= PRODUCT DETAIL ================= -->
+
+  <section id="productView" class="product-detail hidden">
+
+    <button class="back-link" id="backToShop">
+      ← Back to collection
+    </button>
+
+    <div id="detailContent"></div>
+
+  </section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+  SOLE ARCHIVE.
+  <span>PRE-LOVED / RE-LOVED</span>
+</footer>
+
+
+<!-- ================= WELCOME SCREEN ================= -->
+
+<div
+  id="welcomeOverlay"
+  class="welcome-overlay hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="welcomeTitle">
+
+  <section class="welcome-card">
+
+    <button
+      type="button"
+      class="welcome-close"
+      id="welcomeClose"
+      aria-label="Close welcome screen">
+
+      ×
+
+    </button>
+
+    <p class="eyebrow">WELCOME TO SOLE ARCHIVE</p>
+
+    <h2 id="welcomeTitle">
+      Good shoes deserve<br>
+      <i>another story.</i>
+    </h2>
+
+    <div class="welcome-points">
+
+      <div class="welcome-point">
+        <span class="welcome-icon">✳</span>
+
+        <div>
+          <h3>One of one</h3>
+          <p>
+            Each pair is unique. Once sold, it may not return.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="welcome-point">
+        <span class="welcome-icon">✓</span>
+
+        <div>
+          <h3>Carefully inspected</h3>
+          <p>
+            Pre-loved shoes are checked before listing.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="welcome-point">
+        <span class="welcome-icon">♧</span>
+
+        <div>
+          <h3>Hygiene matters</h3>
+          <p>
+            Cleaning and sanitizing information is shown
+            where the process has been completed.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="welcome-point">
+        <span class="welcome-icon">↺</span>
+
+        <div>
+          <h3>Shop with clarity</h3>
+          <p>
+            If an item's condition materially differs from
+            its listing photos or description, contact us
+            so we can review and resolve the issue.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="dark-btn full-btn"
+      id="welcomeContinue">
+
+      Explore Collection
+
+    </button>
+
+    <p class="welcome-footnote">
+      Pre-loved. Personally selected. One pair at a time.
+    </p>
+
+  </section>
+
+</div>
+
+
+<!-- ================= FILTER DRAWER ================= -->
+
+<div id="filterPanel" class="overlay hidden">
+
+  <section
+    class="drawer filter-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Product filters">
+
+    <div class="drawer-head">
+
+      <h2>Filter & refine</h2>
+
+      <button
+        class="close-btn"
+        id="filterClose"
+        aria-label="Close">
+
+        ×
+
+      </button>
+
+    </div>
+
+
+    <div class="filter-groups">
+
+      <section class="filter-group">
+        <h3>BRAND</h3>
+        <div id="brandFilters" class="check-grid"></div>
+      </section>
+
+      <section class="filter-group">
+        <h3>CATEGORY</h3>
+        <div id="categoryFilters" class="check-grid"></div>
+      </section>
+
+      <section class="filter-group">
+        <h3>CONDITION</h3>
+        <div id="conditionFilters" class="check-grid"></div>
+      </section>
+
+      <section class="filter-group price-filter">
+
+        <h3>PRICE RANGE (PKR)</h3>
+
+        <div class="price-inputs">
+          <input id="min" type="number" min="0" placeholder="Min">
+          <input id="max" type="number" min="0" placeholder="Max">
+        </div>
+
+      </section>
+
+    </div>
+
+
+    <div class="drawer-actions">
+
+      <button class="light-btn" id="reset">
+        Clear all
+      </button>
+
+      <button class="dark-btn" id="apply">
+        Show pairs
+      </button>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<!-- ================= CART DRAWER ================= -->
+
+<div id="cartPanel" class="overlay hidden">
+
+  <section
+    class="drawer cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Shopping bag">
+
+    <div class="drawer-head">
+
+      <h2>Your bag</h2>
+
+      <button
+        class="close-btn"
+        id="cartClose"
+        aria-label="Close">
+
+        ×
+
+      </button>
+
+    </div>
+
+
+    <div id="cartItems"></div>
+
+
+    <div class="cart-summary">
+
+      <div>
+        <span>Subtotal</span>
+        <b id="subtotal"></b>
+      </div>
+
+      <div>
+        <span>Delivery</span>
+        <b id="deliveryCharge"></b>
+      </div>
+
+      <div class="total-line">
+        <span>Total</span>
+        <b id="total"></b>
+      </div>
+
+    </div>
+
+
+    <button class="dark-btn full-btn" id="wa">
+      Order via WhatsApp
+    </button>
+
+    <button class="light-btn full-btn" id="checkout">
+      Website checkout
+    </button>
+
+  </section>
+
+</div>
+
+
+<!-- ================= CHECKOUT DRAWER ================= -->
+
+<div id="checkoutPanel" class="overlay hidden">
+
+  <section
+    class="drawer checkout-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Checkout">
+
+    <div class="drawer-head">
+
+      <h2>Delivery details</h2>
+
+      <button
+        class="close-btn"
+        id="checkoutClose"
+        aria-label="Close">
+
+        ×
+
+      </button>
+
+    </div>
+
+
+    <form id="checkoutForm" class="checkout-form">
+
+      <input
+        name="name"
+        required
+        placeholder="Full name">
+
+      <input
+        name="phone"
+        required
+        placeholder="WhatsApp / phone">
+
+      <input
+        name="city"
+        required
+        placeholder="City">
+
+      <textarea
+        name="address"
+        required
+        placeholder="Complete delivery address">
+      </textarea>
+
+
+      <label>
+        Payment method
+
+        <select name="paymentMethod">
+
+          <option value="COD" disabled>
+            Cash on Delivery — Available Soon
+          </option>
+
+          <option value="Bank Transfer">
+            Bank Transfer
+          </option>
+
+          <option value="JazzCash">
+            JazzCash
+          </option>
+
+          <option value="Easypaisa">
+            Easypaisa
+          </option>
+
+        </select>
+
+      </label>
+
+
+      <p class="checkout-note">
+        For bank transfer or wallet payments, payment
+        instructions will be shared after order confirmation.
+        Payments are manually confirmed.
+      </p>
+
+
+      <button class="dark-btn full-btn" type="submit">
+        Place order
+      </button>
+
+    </form>
+
+  </section>
+
+</div>
+
+
+<!-- ================= SCRIPTS ================= -->
+
+<script type="module" src="assets/js/store.js"></script>
+
+</body>
+</html>

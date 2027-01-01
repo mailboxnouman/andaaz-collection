@@ -1,0 +1,61 @@
+
+/* =========================================
+   ADMIN DASHBOARD — UPDATED CONTROLS
+========================================= */
+
+.brand-editor-row {
+    align-items: end;
+  }
+  
+  .brand-editor-row .remove-brand {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+  
+  .admin-image-preview img {
+    border-radius: 2px;
+  }
+  
+  .admin-form input:focus,
+  .admin-form select:focus,
+  .admin-form textarea:focus,
+  .admin-login input:focus {
+    outline: 1px solid var(--ink);
+    outline-offset: 1px;
+  }
+  
+  .admin-form button,
+  .admin-list button {
+    transition: opacity .2s ease;
+  }
+  
+  .admin-form button:hover,
+  .admin-list button:hover {
+    opacity: .7;
+  }
+  
+  .admin-form button:disabled {
+    opacity: .5;
+    cursor: wait;
+  }
+  
+  #appearanceMsg,
+  #formMsg,
+  #settingsMsg {
+    overflow-wrap: anywhere;
+  }
+  
+  @media (max-width: 600px) {
+  
+    .brand-editor-row .remove-brand {
+      grid-column: auto;
+    }
+  
+    .admin-image-preview img {
+      height: 90px;
+    }
+  
+  }
+  

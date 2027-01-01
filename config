@@ -1,0 +1,9 @@
+const firebaseConfig = {
+    apiKey: "AIzaSyDh8i1VxZy6FntXoewK5RTwyHEbG7lFCtw",
+    authDomain: "andaaz-collection.firebaseapp.com",
+    projectId: "andaaz-collection",
+    storageBucket: "andaaz-collection.firebasestorage.app",
+    messagingSenderId: "876415965013",
+    appId: "1:876415965013:web:f3923544525d4241a301dc",
+    measurementId: "G-GTL51YXTK7"
+  };

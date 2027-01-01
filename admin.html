@@ -1,0 +1,786 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <meta name="theme-color" content="#f6f4ef">
+
+  <title>Sole Archive — Admin</title>
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html">
+    SOLE ARCHIVE<span>.</span>
+  </a>
+
+  <a href="index.html" class="admin-link">
+    View store ↗
+  </a>
+</header>
+
+<main class="admin-shell">
+
+  <!-- LOGIN -->
+
+  <section id="login" class="admin-login">
+
+    <p class="eyebrow">STORE MANAGEMENT</p>
+
+    <h1>Admin sign in</h1>
+
+    <input
+      id="email"
+      type="email"
+      placeholder="Admin email"
+      autocomplete="username"
+    >
+
+    <input
+      id="password"
+      type="password"
+      placeholder="Password"
+      autocomplete="current-password"
+    >
+
+    <button
+      class="dark-btn full-btn"
+      id="loginBtn"
+      type="button"
+    >
+      Sign in
+    </button>
+
+    <p id="loginMsg" class="form-message"></p>
+
+  </section>
+
+
+  <!-- DASHBOARD -->
+
+  <section id="dashboard" class="hidden">
+
+    <div class="admin-top">
+
+      <div>
+        <p class="eyebrow">SOLE ARCHIVE</p>
+        <h1>Dashboard</h1>
+      </div>
+
+      <button
+        class="light-btn"
+        id="logout"
+        type="button"
+      >
+        Sign out
+      </button>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="admin-tabs">
+
+      <button class="active" data-tab="products">
+        Products
+      </button>
+
+      <button data-tab="orders">
+        Orders
+      </button>
+
+      <button data-tab="settings">
+        Settings
+      </button>
+
+      <button data-tab="appearance">
+        Website Appearance
+      </button>
+
+      <button data-tab="reviews">
+        Reviews
+      </button>
+
+    </nav>
+
+
+    <!-- PRODUCTS -->
+
+    <section id="productsTab" class="admin-tab">
+
+      <div class="section-title">
+
+        <h2>Products</h2>
+
+        <button
+          class="dark-btn"
+          id="add"
+          type="button"
+        >
+          ＋ Add pair
+        </button>
+
+      </div>
+
+      <div id="list" class="admin-list"></div>
+
+
+      <!-- PRODUCT FORM -->
+
+      <form id="productForm" class="admin-form hidden">
+
+        <h2 id="formTitle">Add a pair</h2>
+
+        <input type="hidden" name="id">
+
+
+        <div class="form-grid">
+
+          <label>
+            Product title
+
+            <input
+              name="title"
+              required
+              placeholder="e.g. Adidas Runfalcon"
+            >
+          </label>
+
+
+          <label>
+            Brand
+
+            <input
+              name="brand"
+              required
+              placeholder="Adidas"
+            >
+          </label>
+
+
+          <label>
+            Category
+
+            <select name="category">
+              <option>Sneakers</option>
+              <option>Running</option>
+              <option>Casual</option>
+              <option>Kids</option>
+              <option>Formal</option>
+            </select>
+          </label>
+
+
+          <label>
+            EU shoe size
+
+            <input
+              name="size"
+              required
+              placeholder="e.g. 27.5"
+            >
+          </label>
+
+
+          <label>
+            Condition
+
+            <select name="condition">
+              <option>Excellent</option>
+              <option>Very good</option>
+              <option>Good</option>
+              <option>Fair</option>
+            </select>
+          </label>
+
+
+          <label>
+            Availability
+
+            <select name="status">
+              <option value="available">Available</option>
+              <option value="sold">Sold</option>
+              <option value="hidden">Hidden</option>
+            </select>
+          </label>
+
+
+          <label>
+            Original price (PKR)
+
+            <input
+              name="originalPrice"
+              type="number"
+              min="0"
+              required
+            >
+          </label>
+
+
+          <label>
+            Sale price (PKR)
+
+            <input
+              name="price"
+              type="number"
+              min="0"
+              required
+            >
+          </label>
+
+        </div>
+
+
+        <label>
+          Description / condition notes
+
+          <textarea
+            name="description"
+            rows="3"
+            placeholder="Mention visible wear, defects and details honestly."
+          ></textarea>
+        </label>
+
+
+        <!-- PRODUCT HYGIENE -->
+
+        <div class="admin-subsection">
+
+          <h3>Cleaning & hygiene</h3>
+
+          <p class="admin-hint">
+            Enable these badges only after the corresponding
+            cleaning process has actually been completed.
+          </p>
+
+          <div class="admin-check-row">
+
+            <label class="check-option">
+              <input
+                type="checkbox"
+                name="deepCleaned"
+                value="true"
+              >
+
+              <span>Deep Cleaned</span>
+            </label>
+
+
+            <label class="check-option">
+              <input
+                type="checkbox"
+                name="sanitized"
+                value="true"
+              >
+
+              <span>Sanitized</span>
+            </label>
+
+          </div>
+
+        </div>
+
+
+        <!-- PRODUCT IMAGES -->
+
+        <div class="admin-subsection">
+
+          <h3>Product images</h3>
+
+          <p class="admin-hint">
+            Upload a maximum of 3 photos per product:
+            one main image and two additional images.
+            Additional images will appear in the product gallery.
+          </p>
+
+          <label>
+            Upload product photos (maximum 3)
+
+            <input
+              name="photos"
+              id="photos"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+            >
+          </label>
+
+          <p id="photoCount" class="form-message">
+            Maximum 3 images.
+          </p>
+
+          <div
+            id="productImagePreview"
+            class="admin-image-preview"
+          ></div>
+
+
+          <label>
+            Or image URLs (one per line)
+
+            <textarea
+              name="imageUrls"
+              rows="3"
+              placeholder="https://image-one.jpg&#10;https://image-two.jpg&#10;https://image-three.jpg"
+            ></textarea>
+          </label>
+
+        </div>
+
+
+        <div class="form-actions">
+
+          <button class="dark-btn" type="submit">
+            Save product
+          </button>
+
+          <button
+            type="button"
+            class="light-btn"
+            id="cancel"
+          >
+            Cancel
+          </button>
+
+        </div>
+
+        <p id="formMsg" class="form-message"></p>
+
+      </form>
+
+    </section>
+
+
+    <!-- ORDERS -->
+
+    <section
+      id="ordersTab"
+      class="admin-tab hidden"
+    >
+
+      <h2>Orders</h2>
+
+      <div id="orders" class="admin-list"></div>
+
+    </section>
+
+
+    <!-- STORE SETTINGS -->
+
+    <section
+      id="settingsTab"
+      class="admin-tab hidden"
+    >
+
+      <h2>Store settings</h2>
+
+      <form id="settingsForm" class="admin-form">
+
+        <label>
+          Delivery charges (PKR)
+
+          <input
+            name="deliveryFee"
+            type="number"
+            min="0"
+            required
+          >
+        </label>
+
+        <button class="dark-btn" type="submit">
+          Save settings
+        </button>
+
+        <p id="settingsMsg" class="form-message"></p>
+
+      </form>
+
+      <p class="admin-hint">
+        Delivery fee is applied to the bag total and order total.
+        Set it to 0 for free delivery.
+      </p>
+
+      <div class="admin-subsection">
+
+        <h3>Payment information</h3>
+
+        <p class="admin-hint">
+          Cash on Delivery is currently unavailable and will
+          remain disabled on the customer checkout page.
+        </p>
+
+        <span class="admin-status">
+          COD — Available Soon
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- WEBSITE APPEARANCE -->
+
+    <section
+      id="appearanceTab"
+      class="admin-tab hidden"
+    >
+
+      <h2>Website Appearance</h2>
+
+      <p class="admin-hint">
+        Customize the storefront's colors, homepage banner,
+        brand ticker and announcement strip.
+      </p>
+
+
+      <form id="appearanceForm" class="admin-form">
+
+        <!-- THEME -->
+
+        <div class="admin-subsection">
+
+          <h3>Theme colors</h3>
+
+          <p class="admin-hint">
+            Select colors for the storefront.
+            Changes will be applied to the customer website.
+          </p>
+
+
+          <div class="form-grid">
+
+            <label>
+              Background color
+
+              <input
+                type="color"
+                name="background"
+                value="#f6f4ef"
+              >
+            </label>
+
+
+            <label>
+              Text color
+
+              <input
+                type="color"
+                name="text"
+                value="#25251f"
+              >
+            </label>
+
+
+            <label>
+              Accent color
+
+              <input
+                type="color"
+                name="accent"
+                value="#c9b99d"
+              >
+            </label>
+
+
+            <label>
+              Card background
+
+              <input
+                type="color"
+                name="cardBackground"
+                value="#ffffff"
+              >
+            </label>
+
+
+            <label>
+              Header background
+
+              <input
+                type="color"
+                name="headerBackground"
+                value="#f6f4ef"
+              >
+            </label>
+
+
+            <label>
+              Brand ticker background
+
+              <input
+                type="color"
+                name="tickerBackground"
+                value="#24241f"
+              >
+            </label>
+
+
+            <label>
+              Brand ticker text
+
+              <input
+                type="color"
+                name="tickerText"
+                value="#ffffff"
+              >
+            </label>
+
+
+            <label>
+              Story section background
+
+              <input
+                type="color"
+                name="storyBackground"
+                value="#eae6de"
+              >
+            </label>
+
+          </div>
+
+        </div>
+
+
+        <!-- HOMEPAGE BANNER -->
+
+        <div class="admin-subsection">
+
+          <h3>Homepage banner</h3>
+
+          <p class="admin-hint">
+            Set an image for the homepage story/banner section.
+          </p>
+
+
+          <label>
+            Upload banner image
+
+            <input
+              type="file"
+              name="bannerFile"
+              id="bannerFile"
+              accept="image/jpeg,image/png,image/webp"
+            >
+          </label>
+
+
+          <label>
+            Or banner image URL
+
+            <input
+              type="url"
+              name="bannerUrl"
+              placeholder="https://example.com/banner.jpg"
+            >
+          </label>
+
+
+          <div
+            id="bannerPreview"
+            class="admin-banner-preview"
+          ></div>
+
+        </div>
+
+
+        <!-- BRAND TICKER -->
+
+        <div class="admin-subsection">
+
+          <h3>Brand ticker</h3>
+
+          <p class="admin-hint">
+            Add brand names and their logo image URLs.
+            The ticker will scroll continuously on the storefront.
+          </p>
+
+
+          <div id="brandEditor">
+
+            <div class="brand-editor-row">
+
+              <label>
+                Brand name
+
+                <input
+                  type="text"
+                  name="brandName"
+                  placeholder="Adidas"
+                >
+              </label>
+
+
+              <label>
+                Logo URL
+
+                <input
+                  type="url"
+                  name="brandLogo"
+                  placeholder="https://example.com/adidas-logo.png"
+                >
+              </label>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="light-btn"
+            id="addBrand"
+          >
+            ＋ Add another brand
+          </button>
+
+
+          <p class="admin-hint">
+            Use transparent PNG, SVG or WebP logo URLs.
+            White logos work best on a dark ticker background.
+          </p>
+
+        </div>
+
+
+        <!-- ANNOUNCEMENT -->
+
+        <div class="admin-subsection">
+
+          <h3>Announcement ticker</h3>
+
+          <p class="admin-hint">
+            Write an announcement in Urdu or English.
+            Urdu announcements will scroll in reverse direction.
+          </p>
+
+
+          <label class="check-option">
+            <input
+              type="checkbox"
+              name="announcementEnabled"
+              value="true"
+              checked
+            >
+
+            <span>Show announcement ticker</span>
+          </label>
+
+
+          <label>
+            Announcement text
+
+            <textarea
+              name="announcement"
+              rows="3"
+              placeholder="مثلاً: تمام آرڈرز پر خصوصی ڈیلز دستیاب ہیں"
+            ></textarea>
+          </label>
+
+        </div>
+
+
+        <div class="form-actions">
+
+          <button class="dark-btn" type="submit">
+            Save website appearance
+          </button>
+
+          <button
+            type="button"
+            class="light-btn"
+            id="resetAppearance"
+          >
+            Reset defaults
+          </button>
+
+        </div>
+
+        <p id="appearanceMsg" class="form-message"></p>
+
+      </form>
+
+    </section>
+
+
+    <!-- REVIEWS -->
+
+    <section
+      id="reviewsTab"
+      class="admin-tab hidden"
+    >
+
+      <h2>Customer reviews</h2>
+
+      <form id="reviewForm" class="admin-form">
+
+        <div class="form-grid">
+
+          <label>
+            Customer name
+
+            <input name="name" required>
+          </label>
+
+
+          <label>
+            City
+
+            <input name="city">
+          </label>
+
+
+          <label>
+            Purchased product
+
+            <input name="product">
+          </label>
+
+
+          <label>
+            Rating
+
+            <select name="rating">
+              <option>5</option>
+              <option>4</option>
+              <option>3</option>
+            </select>
+          </label>
+
+        </div>
+
+
+        <label>
+          Review
+
+          <textarea name="text" required></textarea>
+        </label>
+
+
+        <button class="dark-btn" type="submit">
+          Add review
+        </button>
+
+      </form>
+
+
+      <div id="reviews" class="admin-list"></div>
+
+    </section>
+
+  </section>
+
+</main>
+
+
+<script type="module" src="assets/js/admin.js"></script>
+
+</body>
+</html>
